@@ -27,7 +27,7 @@ if (!defined('ENVIRONMENT')) {
     define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'production');
 }
 
-if (!in_array(ENVIRONMENT, array('development', 'testing', 'production'))) {
+if (!in_array(ENVIRONMENT, ['development', 'testing', 'production'])) {
     header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
     echo 'The application environment is not set correctly.';
     exit(1); // EXIT_ERROR
@@ -184,13 +184,13 @@ if (PLATFORMDESTROY == '' || !is_file(PLATFORMDESTROY)) {
 define('APPSPATH', null);
 
 if (isset($APPNAME)) {
-    define('APPNAME', trim(str_replace(array('\\', '-'), array('/', '_'), $APPNAME), ' /'));
+    define('APPNAME', trim(str_replace(['\\', '-'], ['/', '_'], $APPNAME), ' /'));
 } else {
     define('APPNAME', '');
 }
 
 if (isset($DEFAULTAPPNAME)) {
-    define('DEFAULTAPPNAME', trim(str_replace(array('\\', '-'), array('/', '_'), $DEFAULTAPPNAME), ' /'));
+    define('DEFAULTAPPNAME', trim(str_replace(['\\', '-'], ['/', '_'], $DEFAULTAPPNAME), ' /'));
 } else {
     define('DEFAULTAPPNAME', '');
 }
